@@ -3,71 +3,378 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello World</title>
+    <title>My Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80') center/cover no-repeat;
+            transition: background-image 1s ease;
+            overflow: hidden;
+            position: relative;
         }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
         .container {
             text-align: center;
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 50px 70px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            animation: fadeIn 1s ease;
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
         }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         h1 {
-            color: #333;
-            margin-bottom: 1rem;
-        }
-        button {
-            background: #667eea;
+            font-size: 3em;
+            font-weight: 700;
             color: white;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.05em;
+            margin-bottom: 35px;
+            font-weight: 300;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+            line-height: 1.6;
+        }
+
+        .image-description {
+            margin-bottom: 35px;
+            padding: 20px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            border-left: 4px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.5s ease;
+        }
+
+        .image-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .image-title .icon {
+            font-size: 1.2em;
+        }
+
+        .image-detail {
+            font-size: 0.95em;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 300;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+            line-height: 1.5;
+        }
+
+        button {
+            padding: 18px 45px;
+            font-size: 1.05em;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.15) 100%);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50px;
             cursor: pointer;
-            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
         }
+
         button:hover {
-            background: #5a67d8;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.25) 100%);
+            border-color: rgba(255, 255, 255, 0.9);
         }
-        #message {
-            margin-top: 1rem;
-            font-size: 1.2rem;
-            color: #667eea;
+
+        button:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9em;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .footer .location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+
+        .footer .time {
+            font-weight: 300;
         }
     </style>
 </head>
 <body>
+    <div class="particles" id="particles"></div>
     <div class="container">
-        <h1>Hello World!</h1>
-        <p>Welcome to your first web page.</p>
-        <button onclick="showMessage()">Click me!</button>
-        <div id="message"></div>
+        <h1>My Journey Starts From Here</h1>
+        <p class="subtitle">Explore stunning images from around the world</p>
+        <div class="image-description">
+            <div class="image-title">
+                <span class="icon">🏔️</span>
+                <span id="imageTitle">Mountain Landscape</span>
+            </div>
+            <div class="image-detail" id="imageDetail">
+                Breathtaking alpine scenery with dramatic peaks and valleys bathed in golden sunlight
+            </div>
+        </div>
+        <button onclick="changeBackground()">🖼️ Change Image</button>
+    </div>
+
+    <div class="footer">
+        <div class="location">
+            <span>📍</span>
+            <span id="location">C:\Projects\helloworld</span>
+        </div>
+        <div class="time">
+            <span>🕐</span>
+            <span id="datetime">Created on January 22, 2026</span>
+        </div>
     </div>
 
     <script>
-        function showMessage() {
-            const messageDiv = document.getElementById('message');
-            const messages = [
-                'Great job!',
-                'You did it!',
-                'Awesome!',
-                'Keep going!'
-            ];
-            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-            messageDiv.textContent = randomMessage;
+        const imageData = [
+            {
+                url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
+                title: 'Mountain Landscape',
+                detail: 'Breathtaking alpine scenery with dramatic peaks and valleys bathed in golden sunlight',
+                icon: '🏔️'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&q=80',
+                title: 'Serene Forest Path',
+                detail: 'A peaceful woodland trail leading through ancient trees, inviting exploration and wonder',
+                icon: '🌲'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=1920&q=80',
+                title: 'Mystical Forest',
+                detail: 'An enchanting forest where sunlight filters through the canopy, creating a magical atmosphere',
+                icon: '✨'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=1920&q=80',
+                title: 'Waterfall Paradise',
+                detail: 'A majestic waterfall cascading down moss-covered rocks, surrounded by lush greenery',
+                icon: '💧'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&q=80',
+                title: 'Ocean Sunset',
+                detail: 'Golden hour over the ocean, where waves meet the sky in a symphony of warm colors',
+                icon: '🌅'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1920&q=80',
+                title: 'Misty Valley',
+                detail: 'Fog rolling through a verdant valley, creating an ethereal and dreamlike landscape',
+                icon: '🌫️'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&q=80',
+                title: 'Deep Forest',
+                detail: 'An ancient forest filled with towering trees, where nature\'s beauty remains untouched',
+                icon: '🌳'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1920&q=80',
+                title: 'Coastal Beauty',
+                detail: 'Dramatic coastal cliffs meeting the endless sea, where land and ocean embrace',
+                icon: '🌊'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1505765050516-f72dcac9c60e?w=1920&q=80',
+                title: 'Autumn Forest',
+                detail: 'Vibrant fall colors painting the forest in shades of red, orange, and golden yellow',
+                icon: '🍂'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=1920&q=80',
+                title: 'Mountain Stream',
+                detail: 'Crystal clear waters flowing through a pristine mountain landscape, reflecting the sky',
+                icon: '🏞️'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=1920&q=80',
+                title: 'Tropical Paradise',
+                detail: 'Lush tropical rainforest teeming with life, nature\'s most vibrant ecosystem',
+                icon: '🌴'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1920&q=80',
+                title: 'Green Hills',
+                detail: 'Rolling green hills stretching endlessly under a vast sky, pure pastoral beauty',
+                icon: '⛰️'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80',
+                title: 'Mountain Ridge',
+                detail: 'Rugged mountain ridges silhouetted against the sky, standing as nature\'s monuments',
+                icon: '🗻'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1920&q=80',
+                title: 'Foggy Dawn',
+                detail: 'Early morning mist enveloping the landscape in soft light, a moment of perfect tranquility',
+                icon: '🌤️'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1465056836041-7f43ac27dcb5?w=1920&q=80',
+                title: 'Skyline Views',
+                detail: 'Where earth touches sky, mountains meet clouds in a breathtaking display of nature',
+                icon: '☁️'
+            }
+        ];
+
+        let currentImage = 0;
+
+        function changeBackground() {
+            currentImage = (currentImage + 1) % imageData.length;
+            const data = imageData[currentImage];
+
+            document.body.style.backgroundImage = `url('${data.url}')`;
             
+            document.getElementById('imageTitle').textContent = data.title;
+            document.getElementById('imageDetail').textContent = data.detail;
+            
+            const iconElement = document.querySelector('.image-title .icon');
+            iconElement.textContent = data.icon;
+
+            const description = document.querySelector('.image-description');
+            description.style.transform = 'scale(0.95)';
+            description.style.opacity = '0.8';
             setTimeout(() => {
-                messageDiv.textContent = '';
-            }, 2000);
+                description.style.transform = 'scale(1)';
+                description.style.opacity = '1';
+            }, 100);
         }
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 8 + 4 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            document.getElementById('datetime').textContent = `Created on ${now.toLocaleDateString('en-US', options)}`;
+        }
+
+        createParticles();
+        updateDateTime();
+        setInterval(updateDateTime, 60000);
     </script>
 </body>
 </html>
